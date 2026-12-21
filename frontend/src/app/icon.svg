@@ -1,0 +1,35 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7955FF"/>
+      <stop offset="50%" stop-color="#A895FF"/>
+      <stop offset="100%" stop-color="#40DFFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect
+    width="64"
+    height="64"
+    rx="14"
+    fill="#050509"
+  />
+
+  <rect
+    x="2"
+    y="2"
+    width="60"
+    height="60"
+    rx="12"
+    fill="none"
+    stroke="url(#brand)"
+    stroke-width="2"
+  />
+
+  <path
+    d="M18 14 H30 C43 14 50 21 50 32 C50 43 43 50 30 50 H18 Z
+       M26 22 V42 H30 C38 42 42 38 42 32 C42 26 38 22 30 22 Z"
+    fill="url(#brand)"
+    fill-rule="evenodd"
+  />
+</svg>

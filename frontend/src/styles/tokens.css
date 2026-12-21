@@ -1,0 +1,82 @@
+
+:root {
+  /* Background colors */
+  --color-background: #050509;
+  --color-background-secondary: #101729;
+  --color-surface: #0d0d16;
+  --color-surface-elevated: #151522;
+
+  /* Brand colors */
+  --color-primary: #7955ff;
+  --color-primary-hover: #947aff;
+  --color-primary-soft: #a895ff;
+  --color-accent: #40dfff;
+
+  /* Text colors */
+  --color-text-primary: #e8ecf5;
+  --color-text-secondary: #9ca3b5;
+  --color-text-muted: #737d92;
+
+  /* Border colors */
+  --color-border: #262638;
+  --color-border-subtle: #1c1c2a;
+
+  /* Semantic colors */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  --color-info: #60a5fa;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows and glow */
+  --shadow-sm: 0 4px 12px rgb(0 0 0 / 20%);
+  --shadow-md: 0 8px 32px rgb(0 0 0 / 30%);
+  --shadow-lg: 0 16px 64px rgb(0 0 0 / 40%);
+
+  --glow-primary: 0 0 40px rgb(121 85 255 / 25%);
+  --glow-accent: 0 0 40px rgb(64 223 255 / 20%);
+
+  /* Animation durations */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+  --duration-cinematic: 1200ms;
+
+  /* Animation easing */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-max-width: 1440px;
+  --header-height: 80px;
+
+  /* Layer hierarchy */
+  --z-background: 0;
+  --z-content: 10;
+  --z-navigation: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+  --z-intro: 500;
+}
