@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
-
-/* DSR PORTFOLIO — GLOBAL STYLES */
+@import "../styles/hero.css";
 
 @theme inline {
   --color-foreground: var(--color-text-primary);
@@ -14,8 +13,6 @@
   color-scheme: dark;
 }
 
-/* Global scrolling */
-
 html {
   min-height: 100%;
   scroll-behavior: smooth;
@@ -24,8 +21,6 @@ html {
   scrollbar-color: var(--color-primary) var(--color-background);
   -webkit-text-size-adjust: 100%;
 }
-
-/* Body */
 
 body {
   min-height: 100vh;
@@ -38,7 +33,55 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Typography */
+/* =========================================
+   Cinematic Entrance Protection
+   ========================================= */
+
+html[data-dsr-entrance="pending"] {
+  overflow: hidden;
+  background-color: var(--color-background);
+}
+
+html[data-dsr-entrance="pending"] body::before,
+html[data-dsr-entrance="revealing"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background-color: var(--color-background);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The native intro dialog appears above
+   the dark entrance protection layer. */
+
+/* =========================================
+   Cinematic Portfolio Reveal
+   ========================================= */
+
+@keyframes dsr-portfolio-reveal {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+html[data-dsr-entrance="revealing"] body::before {
+  animation: dsr-portfolio-reveal
+    var(--duration-cinematic, 1200ms)
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   Global Typography
+   ========================================= */
 
 h1,
 h2,
@@ -59,14 +102,14 @@ samp {
   font-family: var(--font-jetbrains-mono), monospace;
 }
 
-/* Text selection */
-
 ::selection {
   background-color: var(--color-primary);
   color: #ffffff;
 }
 
-/* Custom scrollbar */
+/* =========================================
+   Scrollbar
+   ========================================= */
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -86,7 +129,9 @@ samp {
   background: var(--color-primary-hover);
 }
 
-/* Form elements */
+/* =========================================
+   Interactive Elements
+   ========================================= */
 
 button,
 input,
@@ -103,14 +148,10 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Accessibility */
-
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
-
-/* Responsive media */
 
 img,
 video,
@@ -119,11 +160,22 @@ svg {
   max-width: 100%;
 }
 
-/* Reduced motion support */
+/* =========================================
+   Accessibility and Reduced Motion
+   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  html[data-dsr-entrance="pending"] {
+    overflow: visible;
+  }
+
+  html[data-dsr-entrance="pending"] body::before,
+  html[data-dsr-entrance="revealing"] body::before {
+    display: none;
   }
 
   *,

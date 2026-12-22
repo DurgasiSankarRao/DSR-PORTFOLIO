@@ -6,7 +6,9 @@ export const animationConfig = {
     medium: 0.45,
     slow: 0.6,
     cinematic: 1.2,
-    entrance: 1.8,
+    entrance: 3,
+    entranceExit: 1,
+    heroReveal: 1.2,
   },
 
   easing: {

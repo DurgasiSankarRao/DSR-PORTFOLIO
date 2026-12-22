@@ -71,13 +71,17 @@ export default function IntroScreen({
       <motion.div
         className="relative isolate flex h-full w-full items-center justify-center overflow-hidden bg-[var(--color-background)]"
         initial={false}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{
-          duration: prefersReducedMotion
-            ? 0
-            : animationConfig.duration.medium,
-          ease: [...animationConfig.easing.smooth],
+        animate={{
+          opacity: 1,
+        }}
+        exit={{
+          opacity: 0,
+          transition: {
+            duration: prefersReducedMotion
+              ? 0
+              : animationConfig.duration.entranceExit,
+            ease: [...animationConfig.easing.cinematic],
+          },
         }}
       >
         {/* Cinematic universe background */}

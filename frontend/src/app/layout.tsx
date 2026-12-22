@@ -26,6 +26,56 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const entranceInitializationScript = `
+  (function () {
+    try {
+      if (window.location.pathname !== "/") {
+        return;
+      }
+
+      if (
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+      ) {
+        return;
+      }
+
+      var introCompleted = false;
+
+      try {
+        introCompleted =
+          window.sessionStorage.getItem(
+            "dsr-intro-completed"
+          ) === "true";
+      } catch (error) {
+        // Continue if browser storage is unavailable.
+      }
+
+      if (introCompleted) {
+        return;
+      }
+
+      document.documentElement.setAttribute(
+        "data-dsr-entrance",
+        "pending"
+      );
+
+      // Emergency fallback if initialization fails.
+      window.setTimeout(function () {
+        document.documentElement.removeAttribute(
+          "data-dsr-entrance"
+        );
+      }, 15000);
+
+    } catch (error) {
+      document.documentElement.removeAttribute(
+        "data-dsr-entrance"
+      );
+    }
+  })();
+`;
+
 export const metadata: Metadata = {
   title: {
     default: siteConfig.title,
@@ -83,8 +133,18 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.metadata.language}
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          id="dsr-entrance-initialization"
+          dangerouslySetInnerHTML={{
+            __html: entranceInitializationScript,
+          }}
+        />
+      </head>
+
       <body className="flex min-h-full flex-col">
         <AnimationProvider>
           <a

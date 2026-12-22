@@ -1,0 +1,117 @@
+/* ========================================
+   DSR PORTFOLIO — HERO ANIMATIONS
+   ======================================== */
+
+/* Star field animation */
+
+@keyframes dsr-star-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: calc(var(--star-opacity, 0.5) * 0.45);
+  }
+
+  50% {
+    transform: translate3d(5px, -14px, 0);
+    opacity: var(--star-opacity, 0.5);
+  }
+}
+
+.dsr-hero-star {
+  animation-name: dsr-star-float;
+  animation-duration: var(--star-duration, 6s);
+  animation-delay: var(--star-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Atmospheric lighting animation */
+
+@keyframes dsr-ambient-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translate3d(20px, -15px, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.dsr-ambient-glow {
+  animation: dsr-ambient-glow 12s ease-in-out infinite;
+}
+
+/* Floating technology elements */
+
+@keyframes dsr-tech-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.dsr-tech-float {
+  animation-name: dsr-tech-float;
+  animation-duration: var(--float-duration, 6s);
+  animation-delay: var(--float-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Orbital rotation */
+
+@keyframes dsr-orbit-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dsr-orbit {
+  animation: dsr-orbit-rotate 60s linear infinite;
+}
+
+.dsr-orbit-reverse {
+  animation: dsr-orbit-rotate 90s linear infinite reverse;
+}
+
+/* Animated gradient typography */
+
+@keyframes dsr-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.dsr-gradient-text {
+  background-size: 200% 200%;
+  animation: dsr-gradient-shift 8s ease-in-out infinite;
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .dsr-hero-star,
+  .dsr-ambient-glow,
+  .dsr-tech-float,
+  .dsr-orbit,
+  .dsr-orbit-reverse,
+  .dsr-gradient-text {
+    animation: none !important;
+  }
+}
