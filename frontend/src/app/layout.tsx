@@ -4,6 +4,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site.config";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import AnimationProvider from "@/providers/AnimationProvider";
 
 import "./globals.css";
 
@@ -33,7 +34,6 @@ export const metadata: Metadata = {
 
   description: siteConfig.description,
   applicationName: siteConfig.name,
-
   keywords: [...siteConfig.metadata.keywords],
 
   authors: [
@@ -86,30 +86,26 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        <AnimationProvider>
+          <a
+            href="#main-content"
+            className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-lg bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-transform focus:translate-y-0"
+          >
+            Skip to main content
+          </a>
 
-        {/* Accessibility skip link */}
-        <a
-          href="#main-content"
-          className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-lg bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-transform focus:translate-y-0"
-        >
-          Skip to main content
-        </a>
+          <Header />
 
-        {/* Global header */}
-        <Header />
+          <div
+            id="main-content"
+            tabIndex={-1}
+            className="flex flex-1 flex-col pt-[var(--header-height)]"
+          >
+            {children}
+          </div>
 
-        {/* Page content */}
-        <div
-          id="main-content"
-          tabIndex={-1}
-          className="flex flex-1 flex-col pt-[var(--header-height)]"
-        >
-          {children}
-        </div>
-
-        {/* Global footer */}
-        <Footer />
-
+          <Footer />
+        </AnimationProvider>
       </body>
     </html>
   );
