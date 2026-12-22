@@ -1,33 +1,31 @@
-
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
-/* =========================================
-   DSR PORTFOLIO — GLOBAL STYLES
-   ========================================= */
+/* DSR PORTFOLIO — GLOBAL STYLES */
 
-/* Tailwind theme integration */
 @theme inline {
   --color-foreground: var(--color-text-primary);
-
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains-mono);
 }
 
-/* Global theme */
 :root {
   color-scheme: dark;
 }
 
-/* Document foundation */
+/* Global scrolling */
+
 html {
   min-height: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) var(--color-background);
   -webkit-text-size-adjust: 100%;
 }
+
+/* Body */
 
 body {
   min-height: 100vh;
@@ -40,7 +38,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Display typography */
+/* Typography */
+
 h1,
 h2,
 h3,
@@ -53,7 +52,6 @@ h6 {
   letter-spacing: -0.025em;
 }
 
-/* Technical typography */
 code,
 pre,
 kbd,
@@ -62,12 +60,14 @@ samp {
 }
 
 /* Text selection */
+
 ::selection {
   background-color: var(--color-primary);
   color: #ffffff;
 }
 
 /* Custom scrollbar */
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -86,7 +86,8 @@ samp {
   background: var(--color-primary-hover);
 }
 
-/* Interactive elements */
+/* Form elements */
+
 button,
 input,
 textarea,
@@ -102,13 +103,15 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Keyboard accessibility */
+/* Accessibility */
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 
-/* Media foundation */
+/* Responsive media */
+
 img,
 video,
 canvas,
@@ -116,7 +119,8 @@ svg {
   max-width: 100%;
 }
 
-/* Reduced-motion accessibility */
+/* Reduced motion support */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

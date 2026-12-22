@@ -1,14 +1,11 @@
-
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 
 import { siteConfig } from "@/config/site.config";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 import "./globals.css";
-
-/* =========================================
-   DSR PORTFOLIO — TYPOGRAPHY
-   ========================================= */
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -28,10 +25,6 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-/* =========================================
-   APPLICATION METADATA
-   ========================================= */
-
 export const metadata: Metadata = {
   title: {
     default: siteConfig.title,
@@ -39,7 +32,6 @@ export const metadata: Metadata = {
   },
 
   description: siteConfig.description,
-
   applicationName: siteConfig.name,
 
   keywords: [...siteConfig.metadata.keywords],
@@ -52,7 +44,6 @@ export const metadata: Metadata = {
   ],
 
   creator: siteConfig.author.name,
-
   publisher: siteConfig.author.name,
 
   robots: {
@@ -77,20 +68,12 @@ export const metadata: Metadata = {
   category: "technology",
 };
 
-/* =========================================
-   VIEWPORT CONFIGURATION
-   ========================================= */
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: siteConfig.theme.backgroundColor,
   colorScheme: "dark",
 };
-
-/* =========================================
-   ROOT APPLICATION LAYOUT
-   ========================================= */
 
 export default function RootLayout({
   children,
@@ -102,8 +85,31 @@ export default function RootLayout({
       lang={siteConfig.metadata.language}
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetBrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        {children}
+      <body className="flex min-h-full flex-col">
+
+        {/* Accessibility skip link */}
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-lg bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-transform focus:translate-y-0"
+        >
+          Skip to main content
+        </a>
+
+        {/* Global header */}
+        <Header />
+
+        {/* Page content */}
+        <div
+          id="main-content"
+          tabIndex={-1}
+          className="flex flex-1 flex-col pt-[var(--header-height)]"
+        >
+          {children}
+        </div>
+
+        {/* Global footer */}
+        <Footer />
+
       </body>
     </html>
   );
