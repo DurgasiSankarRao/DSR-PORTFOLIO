@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site.config";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AnimationProvider from "@/providers/AnimationProvider";
+import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
 
 import "./globals.css";
 
@@ -147,24 +148,26 @@ export default function RootLayout({
 
       <body className="flex min-h-full flex-col">
         <AnimationProvider>
-          <a
-            href="#main-content"
-            className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-lg bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-transform focus:translate-y-0"
-          >
-            Skip to main content
-          </a>
+          <SmoothScrollProvider>
+            <a
+              href="#main-content"
+              className="fixed left-4 top-4 z-[9999] -translate-y-24 rounded-lg bg-[var(--color-surface-elevated)] px-5 py-3 text-sm font-medium text-[var(--color-text-primary)] transition-transform focus:translate-y-0"
+            >
+              Skip to main content
+            </a>
 
-          <Header />
+            <Header />
 
-          <div
-            id="main-content"
-            tabIndex={-1}
-            className="flex flex-1 flex-col pt-[var(--header-height)]"
-          >
-            {children}
-          </div>
+            <div
+              id="main-content"
+              tabIndex={-1}
+              className="flex flex-1 flex-col pt-[var(--header-height)]"
+            >
+              {children}
+            </div>
 
-          <Footer />
+            <Footer />
+          </SmoothScrollProvider>
         </AnimationProvider>
       </body>
     </html>
