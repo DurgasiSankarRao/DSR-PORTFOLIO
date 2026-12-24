@@ -1,5 +1,14 @@
 import EntranceController from "@/features/intro/EntranceController";
+
 import HeroSection from "@/features/hero/HeroSection";
+
+import AboutSection from "@/features/about/AboutSection";
+
+import SkillsSection from "@/features/skills/SkillsSection";
+
+import JourneySection from "@/features/journey/JourneySection";
+
+import SectionDivider from "@/components/layout/SectionDivider";
 
 export default function Home() {
   return (
@@ -8,6 +17,18 @@ export default function Home() {
 
       <main className="relative flex flex-1 flex-col">
         <HeroSection />
+
+        <SectionDivider />
+
+        <AboutSection />
+
+        <SectionDivider />
+
+        <SkillsSection />
+
+        <SectionDivider />
+
+        <JourneySection />
       </main>
     </>
   );

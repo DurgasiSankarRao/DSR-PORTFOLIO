@@ -43,7 +43,7 @@ export default function HeroSection() {
       </Container>
 
       <div className="relative z-10">
-        <HeroScrollIndicator targetAvailable={false} />
+        <HeroScrollIndicator targetAvailable={true} />
       </div>
     </section>
   );
