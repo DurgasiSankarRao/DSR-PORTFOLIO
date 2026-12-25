@@ -1,12 +1,10 @@
 import EntranceController from "@/features/intro/EntranceController";
 
 import HeroSection from "@/features/hero/HeroSection";
-
 import AboutSection from "@/features/about/AboutSection";
-
 import SkillsSection from "@/features/skills/SkillsSection";
-
 import JourneySection from "@/features/journey/JourneySection";
+import CertificationsSection from "@/features/certifications/CertificationsSection";
 
 import SectionDivider from "@/components/layout/SectionDivider";
 
@@ -29,6 +27,10 @@ export default function Home() {
         <SectionDivider />
 
         <JourneySection />
+
+        <SectionDivider />
+
+        <CertificationsSection />
       </main>
     </>
   );
