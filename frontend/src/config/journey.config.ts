@@ -2,7 +2,7 @@ export const journeyConfig = {
   section: {
     id: "journey",
     headingId: "journey-heading",
-    index: "03",
+    index: "04",
     eyebrow: "My Journey",
     title: "From Learning to",
     highlight: "Building",

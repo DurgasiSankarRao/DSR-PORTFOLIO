@@ -31,7 +31,7 @@ export default function HeroSection() {
             <HeroTypography />
 
             <HeroActions
-              projectsAvailable={false}
+              projectsAvailable={true}
               resumeAvailable={false}
             />
           </div>

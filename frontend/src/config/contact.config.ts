@@ -4,7 +4,7 @@ export const contactConfig = {
   section: {
     id: "contact",
     headingId: "contact-heading",
-    index: "05",
+    index: "06",
     eyebrow: "Get in Touch",
     title: "Let's Build Something",
     highlight: "Extraordinary.",

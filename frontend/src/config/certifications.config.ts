@@ -2,7 +2,7 @@ export const certificationsConfig = {
   section: {
     id: "certifications",
     headingId: "certifications-heading",
-    index: "04",
+    index: "05",
     eyebrow: "Certifications & Achievements",
     title: "Learning Beyond",
     highlight: "Boundaries.",
