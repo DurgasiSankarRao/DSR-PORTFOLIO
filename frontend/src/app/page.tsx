@@ -5,6 +5,7 @@ import AboutSection from "@/features/about/AboutSection";
 import SkillsSection from "@/features/skills/SkillsSection";
 import JourneySection from "@/features/journey/JourneySection";
 import CertificationsSection from "@/features/certifications/CertificationsSection";
+import ContactSection from "@/features/contact/ContactSection";
 
 import SectionDivider from "@/components/layout/SectionDivider";
 
@@ -31,6 +32,10 @@ export default function Home() {
         <SectionDivider />
 
         <CertificationsSection />
+
+        <SectionDivider />
+
+        <ContactSection />
       </main>
     </>
   );
