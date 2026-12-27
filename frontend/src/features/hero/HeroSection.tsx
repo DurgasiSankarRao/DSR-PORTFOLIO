@@ -1,3 +1,4 @@
+
 import Container from "@/components/layout/Container";
 
 import LazyDigitalUniverse from "@/features/experience/LazyDigitalUniverse";
@@ -32,7 +33,7 @@ export default function HeroSection() {
 
             <HeroActions
               projectsAvailable={true}
-              resumeAvailable={false}
+              resumeAvailable={true}
             />
           </div>
 
