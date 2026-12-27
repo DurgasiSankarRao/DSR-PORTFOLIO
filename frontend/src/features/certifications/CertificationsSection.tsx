@@ -15,7 +15,7 @@ export default function CertificationsSection() {
     <Section
       id={section.id}
       labelledBy={section.headingId}
-      spacing="spacious"
+      spacing="compact"
       background="transparent"
       className="overflow-hidden"
     >
@@ -23,7 +23,7 @@ export default function CertificationsSection() {
       <CertificationsBackground />
 
       {/* Main section content */}
-      <div className="relative z-10 flex min-w-0 flex-col gap-10 sm:gap-14 lg:gap-16">
+      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-[1320px] flex-col gap-5 sm:gap-6 lg:gap-7">
         {/* Section heading */}
         <ScrollReveal
           duration={animation.revealDuration}

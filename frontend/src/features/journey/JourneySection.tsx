@@ -16,7 +16,7 @@ export default function JourneySection() {
     <Section
       id={section.id}
       labelledBy={section.headingId}
-      spacing="default"
+      spacing="compact"
       background="default"
     >
       {/* Cinematic journey background */}
@@ -28,7 +28,7 @@ export default function JourneySection() {
       </div>
 
       {/* Journey section content */}
-      <div className="relative flex min-w-0 flex-col gap-10 sm:gap-12 lg:gap-16">
+      <div className="relative mx-auto flex w-full min-w-0 max-w-[1080px] flex-col gap-6 sm:gap-8 lg:gap-10">
         {/* Animated section heading */}
         <ScrollReveal direction="up">
           <SectionHeading

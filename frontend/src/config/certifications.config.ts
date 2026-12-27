@@ -33,7 +33,6 @@ export const certificationsConfig = {
 
       tags: [
         "MongoDB",
-        "Express.js",
         "React.js",
         "Node.js",
       ],
@@ -63,7 +62,6 @@ export const certificationsConfig = {
 
       tags: [
         "Full Stack Development",
-        "Teamwork",
         "Technical Learning",
       ],
 
@@ -120,7 +118,7 @@ export const certificationsConfig = {
         "Successfully completed a course on data structures and algorithms using C for placement preparation.",
 
       tags: [
-        "C Programming",
+        "C",
         "Data Structures",
         "Algorithms",
       ],

@@ -37,7 +37,7 @@ export default function JourneyExplorer() {
   };
 
   return (
-    <div className="relative flex min-w-0 flex-col gap-10 sm:gap-12 lg:gap-16">
+    <div className="relative mx-auto flex w-full min-w-0 max-w-[1080px] flex-col gap-5 sm:gap-6 lg:gap-8">
       {/* Interactive journey timeline */}
       <JourneyTimeline
         activeMilestone={activeMilestone}
@@ -78,11 +78,11 @@ export default function JourneyExplorer() {
       </motion.div>
 
       {/* Journey summary */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-border)] pt-5">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-3">
+        <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="size-2 rounded-full bg-[var(--color-primary-soft)] shadow-[0_0_12px_rgba(168,149,255,0.5)]"
+            className="size-1.5 rounded-full bg-[var(--color-primary-soft)] shadow-[0_0_12px_rgba(168,149,255,0.5)]"
           />
 
           <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-text-secondary)]">

@@ -68,7 +68,7 @@ export default function CertificationsGallery() {
       <div
         role="group"
         aria-label={accessibility.galleryLabel}
-        className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6"
+        className="mx-auto grid w-full min-w-0 max-w-[1320px] grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4 lg:gap-4"
       >
         {credentials.map((credential, index) => (
           <CertificationCard

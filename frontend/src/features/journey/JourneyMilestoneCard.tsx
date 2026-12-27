@@ -30,9 +30,9 @@ export default function JourneyMilestoneCard({
       aria-pressed={isActive}
       onClick={onSelect}
       style={cardStyle}
-      className={`group relative isolate flex h-full w-full min-w-0 flex-col gap-5 overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-surface)] p-5 text-left transition-[border-color,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1 sm:p-6 ${
+      className={`group relative isolate flex h-full w-full min-w-0 flex-col gap-3 overflow-hidden rounded-[var(--radius-lg)] border bg-[var(--color-surface)] p-4 text-left transition-[border-color,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1 ${
         isActive
-          ? "border-[var(--milestone-color)] shadow-[0_0_32px_var(--milestone-glow)]"
+          ? "border-[var(--milestone-color)] shadow-[0_0_24px_var(--milestone-glow)]"
           : "border-[var(--color-border)] hover:border-[var(--milestone-border)]"
       }`}
     >
@@ -53,24 +53,24 @@ export default function JourneyMilestoneCard({
       {/* Decorative corner illumination */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 -z-10 size-32 rounded-full bg-[var(--milestone-glow)] opacity-50 blur-3xl"
+        className="pointer-events-none absolute -right-10 -top-10 -z-10 size-24 rounded-full bg-[var(--milestone-glow)] opacity-50 blur-3xl"
       />
 
       {/* Milestone header */}
-      <span className="flex min-w-0 items-center gap-4">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-[var(--milestone-border)] bg-[var(--milestone-surface)] text-[var(--milestone-color)] transition-transform duration-300 motion-safe:group-hover:scale-105">
+      <span className="flex min-w-0 items-center gap-3">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-[var(--milestone-border)] bg-[var(--milestone-surface)] text-[var(--milestone-color)] transition-transform duration-300 motion-safe:group-hover:scale-105">
           <JourneyMilestoneIcon
             name={milestone.icon}
-            className="!size-7"
+            className="!size-[22px]"
           />
         </span>
 
-        <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--milestone-color)] sm:text-xs">
             {milestone.index} / {milestone.category}
           </span>
 
-          <span className="font-mono text-xs text-[var(--color-text-secondary)] sm:text-sm">
+          <span className="font-mono text-xs text-[var(--color-text-secondary)]">
             {milestone.period}
           </span>
         </span>
@@ -83,7 +83,7 @@ export default function JourneyMilestoneCard({
           strokeWidth="1.6"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`size-5 shrink-0 transition-colors duration-300 ${
+          className={`size-4 shrink-0 transition-colors duration-300 ${
             isActive
               ? "text-[var(--milestone-color)]"
               : "text-[var(--color-text-muted)] group-hover:text-[var(--milestone-color)]"
@@ -95,8 +95,8 @@ export default function JourneyMilestoneCard({
       </span>
 
       {/* Milestone information */}
-      <span className="flex min-w-0 flex-col gap-2">
-        <span className="font-display text-xl font-semibold leading-tight tracking-tight text-[var(--color-text)] sm:text-2xl">
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="font-display text-lg font-semibold leading-tight tracking-tight text-[var(--color-text)] sm:text-xl">
           {milestone.title}
         </span>
 
@@ -109,7 +109,7 @@ export default function JourneyMilestoneCard({
         </span>
 
         {/* Location */}
-        <span className="mt-1 flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
+        <span className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -118,7 +118,7 @@ export default function JourneyMilestoneCard({
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-4 shrink-0"
+            className="size-3.5 shrink-0"
           >
             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
             <circle cx="12" cy="10" r="2.5" />
@@ -135,11 +135,11 @@ export default function JourneyMilestoneCard({
       />
 
       {/* Milestone tags */}
-      <span className="flex flex-wrap gap-2">
+      <span className="flex flex-wrap gap-1.5">
         {milestone.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-[var(--milestone-border)] bg-[var(--milestone-surface)] px-2.5 py-1 font-mono text-[10px] text-[var(--milestone-color)]"
+            className="rounded-md border border-[var(--milestone-border)] bg-[var(--milestone-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--milestone-color)]"
           >
             {tag}
           </span>
@@ -147,8 +147,8 @@ export default function JourneyMilestoneCard({
       </span>
 
       {/* Selection indicator */}
-      <span className="flex items-center justify-between gap-3">
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--milestone-color)]">
+      <span className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--milestone-color)]">
           <span
             aria-hidden="true"
             className={`size-1.5 rounded-full bg-[var(--milestone-color)] ${

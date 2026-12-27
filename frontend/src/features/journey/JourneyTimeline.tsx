@@ -176,23 +176,23 @@ export default function JourneyTimeline({
       ref={timelineRef}
       role="group"
       aria-label={accessibility.timelineLabel}
-      className="relative min-w-0"
+      className="relative mx-auto w-full min-w-0 max-w-[1080px]"
     >
       {/* Timeline base rail */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-4 top-0 w-px bg-gradient-to-b from-transparent via-[#7955FF]/30 to-transparent lg:left-1/2 lg:-translate-x-1/2"
+        className="pointer-events-none absolute bottom-0 left-3.5 top-0 w-px bg-gradient-to-b from-transparent via-[#7955FF]/30 to-transparent lg:left-1/2 lg:-translate-x-1/2"
       />
 
       {/* Scroll-driven progress rail */}
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-4 top-0 w-px origin-top bg-gradient-to-b from-[#A895FF] via-[#40DFFF] to-[#A895FF] opacity-70 shadow-[0_0_12px_#7955FF] lg:left-1/2 lg:-translate-x-1/2"
+        className="pointer-events-none absolute bottom-0 left-3.5 top-0 w-px origin-top bg-gradient-to-b from-[#A895FF] via-[#40DFFF] to-[#A895FF] opacity-70 shadow-[0_0_12px_#7955FF] lg:left-1/2 lg:-translate-x-1/2"
       />
 
       {/* Timeline milestones */}
-      <ol className="relative m-0 flex list-none flex-col gap-8 p-0 sm:gap-10 lg:gap-14">
+      <ol className="relative m-0 flex list-none flex-col gap-5 p-0 sm:gap-6 lg:gap-7">
         {milestones.map((milestone, index) => {
           const isActive =
             milestone.id === activeMilestone;
@@ -214,15 +214,15 @@ export default function JourneyTimeline({
               key={milestone.id}
               data-journey-milestone
               style={milestoneStyle}
-              className="relative grid min-w-0 grid-cols-[32px_minmax(0,1fr)] items-center gap-x-4 sm:gap-x-6 lg:grid-cols-[minmax(0,1fr)_64px_minmax(0,1fr)] lg:gap-x-8"
+              className="relative grid min-w-0 grid-cols-[28px_minmax(0,1fr)] items-center gap-x-3 sm:gap-x-4 lg:grid-cols-[minmax(0,1fr)_48px_minmax(0,1fr)] lg:gap-x-6"
             >
               {/* Selection-based rail segment */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute left-4 top-0 w-px transition-opacity duration-500 lg:left-1/2 lg:-translate-x-1/2 ${
+                className={`pointer-events-none absolute left-3.5 top-0 w-px transition-opacity duration-500 lg:left-1/2 lg:-translate-x-1/2 ${
                   isLast
                     ? "bottom-0"
-                    : "-bottom-8 sm:-bottom-10 lg:-bottom-14"
+                    : "-bottom-5 sm:-bottom-6 lg:-bottom-7"
                 } ${
                   isReached
                     ? "opacity-100"
@@ -241,7 +241,7 @@ export default function JourneyTimeline({
               >
                 {/* Marker outer glow */}
                 <span
-                  className={`absolute size-8 rounded-full border border-[var(--timeline-color)] transition-[opacity,transform] duration-300 ${
+                  className={`absolute size-7 rounded-full border border-[var(--timeline-color)] transition-[opacity,transform] duration-300 ${
                     isActive
                       ? "scale-100 opacity-30"
                       : "scale-75 opacity-10"
@@ -250,7 +250,7 @@ export default function JourneyTimeline({
 
                 {/* Marker inner circle */}
                 <span
-                  className={`relative size-3.5 rounded-full border-2 border-[var(--timeline-color)] transition-[background-color,box-shadow] duration-300 ${
+                  className={`relative size-3 rounded-full border-2 border-[var(--timeline-color)] transition-[background-color,box-shadow] duration-300 ${
                     isReached
                       ? "bg-[var(--timeline-color)] shadow-[0_0_18px_var(--timeline-glow)]"
                       : "bg-[var(--color-background)]"
@@ -259,7 +259,7 @@ export default function JourneyTimeline({
 
                 {/* Active marker ring */}
                 <span
-                  className={`absolute size-6 rounded-full border border-[var(--timeline-color)] transition-opacity duration-300 ${
+                  className={`absolute size-5 rounded-full border border-[var(--timeline-color)] transition-opacity duration-300 ${
                     isActive
                       ? "opacity-60"
                       : "opacity-0"
@@ -270,7 +270,7 @@ export default function JourneyTimeline({
               {/* Horizontal connector */}
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute left-4 top-1/2 h-px w-8 -translate-y-1/2 bg-[var(--timeline-color)] transition-opacity duration-300 sm:w-10 lg:w-16 ${
+                className={`pointer-events-none absolute left-3.5 top-1/2 h-px w-[26px] -translate-y-1/2 bg-[var(--timeline-color)] transition-opacity duration-300 sm:w-[30px] lg:w-12 ${
                   isLeft
                     ? "lg:left-auto lg:right-1/2"
                     : "lg:left-1/2"
@@ -309,7 +309,7 @@ export default function JourneyTimeline({
                 }`}
               >
                 <span
-                  className={`font-mono text-[clamp(3rem,7vw,7rem)] font-semibold leading-none tracking-tighter text-[var(--timeline-color)] transition-opacity duration-500 ${
+                  className={`font-mono text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-none tracking-tighter text-[var(--timeline-color)] transition-opacity duration-500 ${
                     isActive
                       ? "opacity-[0.12]"
                       : "opacity-[0.04]"
