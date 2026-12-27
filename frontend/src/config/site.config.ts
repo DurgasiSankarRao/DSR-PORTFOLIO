@@ -1,4 +1,3 @@
-
 export const siteConfig = {
   name: "DSR",
 
@@ -36,17 +35,36 @@ export const siteConfig = {
     language: "en",
     locale: "en_IN",
 
+    title:
+      "Durgasi Sankar Rao | Java Full Stack Developer",
+
+    description:
+      "Explore the portfolio of Durgasi Sankar Rao, a Java Full Stack Developer skilled in Java, Spring Boot, React, and SQL. Discover projects, technical skills, and professional experience.",
+
     keywords: [
       "Durgasi Sankar Rao",
+      "Durgasi Shankar Rao",
       "DSR Portfolio",
+      "Java Full Stack Developer",
       "Java Developer",
       "Full Stack Developer",
+      "Software Developer",
       "Software Engineer",
+      "Backend Developer",
+      "Core Java",
       "Spring Boot",
-      "React",
+      "Spring Security",
+      "Hibernate",
+      "REST APIs",
+      "React.js",
       "Next.js",
-      "Creative Developer",
+      "TypeScript",
+      "MySQL",
+      "SQL",
+      "Developer Portfolio",
       "Interactive Portfolio",
+      "NEXORA-CRM",
+      "DSR-PORTFOLIO",
     ],
   },
 } as const;

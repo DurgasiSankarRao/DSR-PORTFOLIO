@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AnimationProvider from "@/providers/AnimationProvider";
 import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
+import PersonStructuredData from "@/components/seo/PersonStructuredData";
 
 import "./globals.css";
 
@@ -79,11 +80,11 @@ const entranceInitializationScript = `
 
 export const metadata: Metadata = {
   title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`,
+    default: siteConfig.metadata.title,
+    template: `%s | ${siteConfig.author.name}`,
   },
 
-  description: siteConfig.description,
+  description: siteConfig.metadata.description,
   applicationName: siteConfig.name,
   keywords: [...siteConfig.metadata.keywords],
 
@@ -100,20 +101,28 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   openGraph: {
     type: "website",
     locale: siteConfig.metadata.locale,
     siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.description,
+    title: siteConfig.metadata.title,
+    description: siteConfig.metadata.description,
   },
 
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
+    title: siteConfig.metadata.title,
+    description: siteConfig.metadata.description,
   },
 
   category: "technology",
@@ -147,6 +156,8 @@ export default function RootLayout({
       </head>
 
       <body className="flex min-h-full flex-col">
+        <PersonStructuredData />
+
         <AnimationProvider>
           <SmoothScrollProvider>
             <a
