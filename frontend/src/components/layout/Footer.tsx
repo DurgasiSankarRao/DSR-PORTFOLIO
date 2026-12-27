@@ -40,6 +40,15 @@ export default function Footer() {
             </a>
 
             <a
+              href={siteConfig.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-[var(--color-text-secondary)] transition-colors duration-300 hover:text-[var(--color-accent)]"
+            >
+              LinkedIn ↗
+            </a>
+
+            <a
               href={`mailto:${siteConfig.author.email}`}
               className="text-sm text-[var(--color-text-secondary)] transition-colors duration-300 hover:text-[var(--color-accent)]"
             >

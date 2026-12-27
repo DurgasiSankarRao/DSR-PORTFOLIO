@@ -1,4 +1,3 @@
-
 import { siteConfig } from "@/config/site.config";
 
 export const contactConfig = {
@@ -35,9 +34,20 @@ export const contactConfig = {
         icon: "github",
         label: "GitHub",
         value: "DurgasiSankarRao",
-        href: "https://github.com/DurgasiSankarRao",
+        href: siteConfig.social.github,
         description: "Explore my work",
         color: "#A895FF",
+        copyable: false,
+        external: true,
+      },
+      {
+        id: "linkedin",
+        icon: "linkedin",
+        label: "LinkedIn",
+        value: siteConfig.author.name,
+        href: siteConfig.social.linkedin,
+        description: "Connect professionally",
+        color: "#60A5FA",
         copyable: false,
         external: true,
       },
@@ -49,7 +59,7 @@ export const contactConfig = {
     label: "Open to Opportunities",
     description:
       "Available for full-time software development roles and meaningful collaborations.",
-    location: "India",
+    location: siteConfig.author.location,
     color: "#34D399",
   },
 

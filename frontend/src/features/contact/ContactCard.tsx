@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -87,14 +88,14 @@ export default function ContactCard({
       style={cardStyles}
       className="
         group relative min-w-0 overflow-hidden
-        rounded-2xl border border-[var(--color-border)]
+        rounded-xl border border-[var(--color-border)]
         bg-[var(--color-surface)]
-        p-4 sm:p-5
+        p-3 sm:p-3.5
         transition-[border-color,box-shadow,transform]
         duration-300
         hover:border-[var(--contact-border)]
-        hover:shadow-[0_0_30px_var(--contact-glow)]
-        motion-safe:hover:-translate-y-1
+        hover:shadow-[0_0_24px_var(--contact-glow)]
+        motion-safe:hover:-translate-y-0.5
         motion-reduce:transition-none
       "
     >
@@ -102,7 +103,7 @@ export default function ContactCard({
       <div
         aria-hidden="true"
         className="
-          pointer-events-none absolute inset-y-5 left-0
+          pointer-events-none absolute inset-y-3 left-0
           w-px rounded-full
           bg-[var(--contact-color)]
           opacity-40 transition-opacity
@@ -110,19 +111,19 @@ export default function ContactCard({
         "
       />
 
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="flex items-center gap-2.5 sm:gap-3">
         {/* Channel icon */}
         <div
           className="
-            flex h-12 w-12 shrink-0
-            items-center justify-center rounded-xl
+            flex h-10 w-10 shrink-0
+            items-center justify-center rounded-lg
             border border-[var(--contact-border)]
             bg-[var(--contact-surface)]
             text-[var(--contact-color)]
-            sm:h-14 sm:w-14
+            sm:h-11 sm:w-11
           "
         >
-          <ContactIcon name={icon} size={23} />
+          <ContactIcon name={icon} size={20} />
         </div>
 
         {/* Contact information */}
@@ -130,9 +131,9 @@ export default function ContactCard({
           <p
             className="
               font-mono text-[10px] uppercase
-              tracking-[0.15em]
+              tracking-[0.12em]
               text-[var(--color-text-muted)]
-              sm:text-xs
+              sm:text-[11px]
             "
           >
             {label}
@@ -143,12 +144,12 @@ export default function ContactCard({
             target={linkTarget}
             rel={linkRel}
             className="
-              mt-1 inline-block max-w-full
-              break-all text-sm font-medium
+              mt-0.5 inline-block max-w-full
+              break-words text-xs font-medium
               text-[var(--color-text-primary)]
               transition-colors
               hover:text-[var(--contact-color)]
-              sm:text-base
+              sm:text-sm
             "
           >
             {value}
@@ -162,8 +163,9 @@ export default function ContactCard({
 
           <p
             className="
-              mt-1 text-xs leading-relaxed
+              mt-0.5 text-[11px] leading-normal
               text-[var(--color-text-secondary)]
+              sm:text-xs
             "
           >
             {description}
@@ -187,7 +189,7 @@ export default function ContactCard({
             }
             className="
               flex h-11 w-11 shrink-0
-              items-center justify-center rounded-xl
+              items-center justify-center rounded-lg
               border border-[var(--color-border)]
               text-[var(--color-text-secondary)]
               transition-colors
@@ -202,7 +204,7 @@ export default function ContactCard({
                   ? "check"
                   : "copy"
               }
-              size={18}
+              size={16}
               className={
                 copyStatus === "copied"
                   ? "text-[#34D399]"
@@ -218,7 +220,7 @@ export default function ContactCard({
             aria-label={linkLabel}
             className="
               flex h-11 w-11 shrink-0
-              items-center justify-center rounded-xl
+              items-center justify-center rounded-lg
               border border-[var(--color-border)]
               text-[var(--color-text-secondary)]
               transition-colors
@@ -229,7 +231,7 @@ export default function ContactCard({
           >
             <ContactIcon
               name="arrow-up-right"
-              size={20}
+              size={18}
             />
           </a>
         )}
@@ -251,7 +253,7 @@ export default function ContactCard({
       {copyStatus !== "idle" && (
         <p
           aria-hidden="true"
-          className={`mt-3 text-xs ${
+          className={`mt-2 text-xs ${
             copyStatus === "copied"
               ? "text-[#34D399]"
               : "text-[#F87171]"

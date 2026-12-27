@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -41,11 +40,11 @@ const fieldNames: ContactFieldName[] = [
 const REQUEST_TIMEOUT = 15000;
 
 const inputClassName = `
-  w-full rounded-xl
+  w-full rounded-lg
   border border-[var(--color-border)]
   bg-[var(--color-background)]
-  px-3.5 py-2.5
-  text-sm leading-relaxed
+  px-3 py-2
+  text-base leading-normal sm:text-sm
   text-[var(--color-text-primary)]
   placeholder:text-[var(--color-text-muted)]
   transition-[border-color,box-shadow]
@@ -310,10 +309,10 @@ export default function ContactForm() {
       aria-labelledby="contact-form-heading"
       className="
         relative flex min-w-0 flex-col
-        overflow-hidden rounded-3xl
+        overflow-hidden rounded-2xl
         border border-[var(--color-border)]
         bg-[var(--color-surface)]
-        p-5 sm:p-6
+        p-3 sm:p-4
       "
     >
       {/* Decorative atmospheric lighting */}
@@ -321,8 +320,8 @@ export default function ContactForm() {
         aria-hidden="true"
         className="
           pointer-events-none absolute
-          -right-24 -top-24
-          h-64 w-64 rounded-full
+          -right-16 -top-16
+          h-48 w-48 rounded-full
         "
         style={{
           background:
@@ -343,29 +342,30 @@ export default function ContactForm() {
         "
       />
 
-      <div className="relative flex flex-1 flex-col gap-4">
+      <div className="relative flex flex-1 flex-col gap-3">
 
         {/* Compact form heading */}
-        <div className="flex min-w-0 items-start gap-3">
+        <div className="flex min-w-0 items-start gap-2.5">
           <div
             className="
-              flex h-10 w-10 shrink-0
+              flex h-9 w-9 shrink-0
               items-center justify-center
-              rounded-xl
+              rounded-lg
               border border-[#7955FF]/25
               bg-[#7955FF]/10
               text-[#A895FF]
             "
           >
-            <ContactIcon name="message" size={21} />
+            <ContactIcon name="message" size={18} />
           </div>
 
           <div className="flex min-w-0 flex-col gap-1">
             <h3
               id="contact-form-heading"
               className="
-                text-2xl font-semibold tracking-tight
+                text-xl font-semibold tracking-tight
                 text-[var(--color-text-primary)]
+                sm:text-2xl
               "
             >
               {form.title}
@@ -373,8 +373,9 @@ export default function ContactForm() {
 
             <p
               className="
-                text-sm leading-relaxed
+                text-xs leading-relaxed
                 text-[var(--color-text-secondary)]
+                sm:text-sm
               "
             >
               {form.description}
@@ -388,10 +389,10 @@ export default function ContactForm() {
           aria-label={contactConfig.accessibility.formLabel}
           onSubmit={handleSubmit}
           noValidate
-          className="flex flex-1 flex-col gap-3"
+          className="flex flex-1 flex-col gap-2.5"
         >
           {/* Name and email fields */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {(["name", "email"] as const).map(
               (field) => {
                 const configuration =
@@ -403,7 +404,7 @@ export default function ContactForm() {
                 return (
                   <div
                     key={field}
-                    className="flex min-w-0 flex-col gap-1.5"
+                    className="flex min-w-0 flex-col gap-1"
                   >
                     <label
                       htmlFor={fieldId}
@@ -471,7 +472,7 @@ export default function ContactForm() {
           </div>
 
           {/* Subject field */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <label
               htmlFor="contact-subject"
               className="
@@ -524,78 +525,78 @@ export default function ContactForm() {
             )}
           </div>
 
-          {/* Message field */}
-          <div className="flex flex-1 flex-col gap-1.5">
-            <label
-              htmlFor="contact-message"
-              className="
-                text-sm font-medium
-                text-[var(--color-text-primary)]
-              "
-            >
-              {form.fields.message.label}
-
-              <span
-                aria-hidden="true"
-                className="ml-1 text-[#A895FF]"
-              >
-                *
-              </span>
-            </label>
-
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={3}
-              value={values.message}
-              placeholder={form.fields.message.placeholder}
-              maxLength={form.fields.message.maxLength}
-              required={form.fields.message.required}
-              disabled={isSubmitting}
-              aria-invalid={Boolean(errors.message)}
-              aria-describedby={
-                errors.message
-                  ? "contact-message-error contact-message-count"
-                  : "contact-message-count"
-              }
-              onChange={(event) =>
-                handleChange(
-                  "message",
-                  event.target.value,
-                )
-              }
-              onBlur={() => handleBlur("message")}
-              className={`
-                ${inputClassName}
-                min-h-20 flex-1 resize-y
-              `}
-            />
-
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 flex-1">
-                {errors.message && (
-                  <p
-                    id="contact-message-error"
-                    className="text-xs text-[#F87171]"
-                  >
-                    {errors.message}
-                  </p>
-                )}
-              </div>
-
-              <span
-                id="contact-message-count"
+            {/* Message field */}
+            <div className="flex flex-col gap-1 lg:flex-1">
+              <label
+                htmlFor="contact-message"
                 className="
-                  shrink-0 font-mono text-xs
-                  text-[var(--color-text-muted)]
+                  text-sm font-medium
+                  text-[var(--color-text-primary)]
                 "
               >
-                {values.message.length}
-                {" / "}
-                {form.fields.message.maxLength}
-              </span>
-            </div>
-          </div>
+                {form.fields.message.label}
+
+                <span
+                  aria-hidden="true"
+                  className="ml-1 text-[#A895FF]"
+                >
+                  *
+                </span>
+              </label>
+
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={2}
+                value={values.message}
+                placeholder={form.fields.message.placeholder}
+                maxLength={form.fields.message.maxLength}
+                required={form.fields.message.required}
+                disabled={isSubmitting}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={
+                  errors.message
+                    ? "contact-message-error contact-message-count"
+                    : "contact-message-count"
+                }
+                onChange={(event) =>
+                  handleChange(
+                    "message",
+                    event.target.value,
+                  )
+                }
+                onBlur={() => handleBlur("message")}
+                className={`
+                  ${inputClassName}
+                  min-h-16 resize-y lg:flex-1
+                `}
+              />
+
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  {errors.message && (
+                    <p
+                      id="contact-message-error"
+                      className="text-xs text-[#F87171]"
+                    >
+                      {errors.message}
+                    </p>
+                  )}
+                </div>
+
+                <span
+                  id="contact-message-count"
+                  className="
+                    shrink-0 font-mono text-xs
+                    text-[var(--color-text-muted)]
+                  "
+                >
+                  {values.message.length}
+                  {" / "}
+                  {form.fields.message.maxLength}
+                      </span>
+                        </div>
+                        </div>
 
           {/* Submit action */}
           <button
@@ -608,7 +609,7 @@ export default function ContactForm() {
               rounded-xl
               bg-gradient-to-r
               from-[#6845E8] to-[#7955FF]
-              px-5 py-2.5
+              px-4 py-2
               text-sm font-semibold text-white
               shadow-[0_8px_24px_rgba(121,85,255,0.18)]
               transition-[transform,box-shadow,opacity]
@@ -693,14 +694,14 @@ export default function ContactForm() {
               <div
                 className="
                   flex flex-col gap-3
-                  rounded-xl border p-4
+                  rounded-lg border p-3
                 "
                 style={{
                   borderColor: `${noticeColor}33`,
                   backgroundColor: `${noticeColor}0D`,
                 }}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-2.5">
                   {submissionNotice.type === "success" ? (
                     <svg
                       aria-hidden="true"

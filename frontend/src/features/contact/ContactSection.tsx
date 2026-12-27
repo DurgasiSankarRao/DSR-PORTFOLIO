@@ -1,3 +1,4 @@
+
 import { contactConfig } from "@/config/contact.config";
 
 import Section from "@/components/layout/Section";
@@ -15,13 +16,19 @@ export default function ContactSection() {
       id={section.id}
       labelledBy={section.headingId}
       background="transparent"
-      spacing="spacious"
+      spacing="compact"
       className="overflow-hidden"
     >
       {/* Contact section background */}
       <ContactBackground />
 
-      <div className="relative z-10 flex flex-col gap-12 sm:gap-16 lg:gap-20">
+      <div
+        className="
+          relative z-10 mx-auto flex w-full
+          max-w-[1320px] flex-col
+          gap-6 sm:gap-8 lg:gap-10
+        "
+      >
         {/* Section heading */}
         <SectionHeading
           id={section.headingId}
@@ -37,10 +44,10 @@ export default function ContactSection() {
         <div
           className="
             grid min-w-0 grid-cols-1
-            items-stretch gap-10
-            sm:gap-12
+            items-stretch gap-5
+            sm:gap-6
             lg:grid-cols-2
-            lg:gap-16
+            lg:gap-8
           "
         >
           {/* Contact information and availability */}
@@ -54,7 +61,7 @@ export default function ContactSection() {
         <div
           className="
             flex flex-col items-center
-            gap-5 text-center
+            gap-3 text-center
           "
         >
           {/* Decorative closing divider */}
@@ -62,7 +69,7 @@ export default function ContactSection() {
             aria-hidden="true"
             className="
               flex w-full max-w-xs
-              items-center gap-4
+              items-center gap-3
             "
           >
             <div
@@ -90,10 +97,10 @@ export default function ContactSection() {
 
           <p
             className="
-              max-w-xl text-sm italic
+              max-w-xl text-xs italic
               leading-relaxed
               text-[var(--color-text-secondary)]
-              sm:text-base
+              sm:text-sm
             "
           >
             {closing.text}

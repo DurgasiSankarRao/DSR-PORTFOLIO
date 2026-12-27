@@ -1,3 +1,4 @@
+
 import type { CSSProperties } from "react";
 
 import { contactConfig } from "@/config/contact.config";
@@ -18,10 +19,10 @@ export default function ContactAvailability() {
     <div
       style={availabilityStyles}
       className="
-        relative overflow-hidden rounded-2xl
+        relative overflow-hidden rounded-xl
         border border-[var(--availability-border)]
         bg-[var(--availability-surface)]
-        p-5 sm:p-6
+        p-3 sm:p-4
       "
     >
       {/* Decorative ambient lighting */}
@@ -29,7 +30,7 @@ export default function ContactAvailability() {
         aria-hidden="true"
         className="
           pointer-events-none absolute
-          -right-16 -top-16 h-48 w-48 rounded-full
+          -right-12 -top-12 h-36 w-36 rounded-full
         "
         style={{
           background: `radial-gradient(
@@ -40,9 +41,9 @@ export default function ContactAvailability() {
         }}
       />
 
-      <div className="relative flex flex-col gap-4">
+      <div className="relative flex flex-col gap-2">
         {/* Availability status */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
             className="
@@ -62,16 +63,16 @@ export default function ContactAvailability() {
               className="
                 relative h-2 w-2 rounded-full
                 bg-[var(--availability-color)]
-                shadow-[0_0_12px_var(--availability-glow)]
+                shadow-[0_0_10px_var(--availability-glow)]
               "
             />
           </span>
 
           <h3
             className="
-              text-base font-semibold
+              text-sm font-semibold
               text-[var(--availability-color)]
-              sm:text-lg
+              sm:text-base
             "
           >
             {availability.label}
@@ -81,8 +82,9 @@ export default function ContactAvailability() {
         {/* Availability description */}
         <p
           className="
-            text-sm leading-relaxed
+            text-xs leading-relaxed
             text-[var(--color-text-secondary)]
+            sm:text-sm
           "
         >
           {availability.description}
@@ -101,13 +103,13 @@ export default function ContactAvailability() {
         {/* Professional location */}
         <div
           className="
-            flex items-center gap-2
-            text-sm text-[var(--color-text-secondary)]
+            flex items-center gap-1.5
+            text-xs text-[var(--color-text-secondary)]
           "
         >
           <ContactIcon
             name="map-pin"
-            size={17}
+            size={14}
             className="shrink-0 text-[var(--availability-color)]"
           />
 

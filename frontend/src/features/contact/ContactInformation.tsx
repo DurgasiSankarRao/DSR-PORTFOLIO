@@ -1,3 +1,4 @@
+
 import { contactConfig } from "@/config/contact.config";
 
 import ContactCard from "./ContactCard";
@@ -9,17 +10,17 @@ export default function ContactInformation() {
   return (
     <section
       aria-labelledby="contact-information-heading"
-      className="flex min-w-0 flex-col gap-6 sm:gap-8"
+      className="flex min-w-0 flex-col gap-4 sm:gap-5"
     >
       {/* Information heading */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2">
         <h3
           id="contact-information-heading"
           className="
-            text-2xl font-semibold
+            text-xl font-semibold
             tracking-tight
             text-[var(--color-text-primary)]
-            sm:text-3xl
+            sm:text-2xl
           "
         >
           {information.title}
@@ -27,9 +28,9 @@ export default function ContactInformation() {
 
         <p
           className="
-            max-w-lg text-sm leading-relaxed
+            max-w-lg text-xs leading-relaxed
             text-[var(--color-text-secondary)]
-            sm:text-base
+            sm:text-sm
           "
         >
           {information.description}
@@ -39,7 +40,7 @@ export default function ContactInformation() {
         <div
           aria-hidden="true"
           className="
-            mt-1 h-px w-16
+            mt-0.5 h-px w-12
             bg-gradient-to-r
             from-[#A895FF] to-[#40DFFF]
           "
@@ -49,7 +50,7 @@ export default function ContactInformation() {
       {/* Professional contact channels */}
       <ul
         aria-label={contactConfig.accessibility.contactLabel}
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-2.5 sm:gap-3"
       >
         {information.channels.map((channel) => (
           <li key={channel.id} className="min-w-0">

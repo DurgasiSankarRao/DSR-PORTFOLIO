@@ -19,6 +19,7 @@ export const siteConfig = {
 
   social: {
     github: "https://github.com/DurgasiSankarRao",
+    linkedin: "https://www.linkedin.com/in/durgasi-sankar-rao-03a270300/",
   },
 
   repository:
