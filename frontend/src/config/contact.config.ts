@@ -1,3 +1,4 @@
+
 import { siteConfig } from "@/config/site.config";
 
 export const contactConfig = {
@@ -94,8 +95,18 @@ export const contactConfig = {
     submittingLabel: "Sending Message...",
 
     delivery: {
-      enabled: false,
-      endpoint: "/api/contact",
+      enabled: true,
+      endpoint: "https://formspree.io/f/mpprkbye",
+
+      successMessage:
+        "Thank you! Your message has been submitted successfully. I'll get back to you as soon as possible.",
+
+      errorMessage:
+        "Unable to send your message right now. Please try again or contact me directly by email.",
+
+      networkErrorMessage:
+        "A connection error occurred. Please check your internet connection and try again.",
+
       unavailableMessage:
         "Message delivery is not available yet. Please contact me directly by email.",
     },

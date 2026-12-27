@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useState } from "react";
@@ -18,6 +19,11 @@ type FormErrors = Partial<
   Record<ContactFieldName, string>
 >;
 
+type SubmissionNotice = {
+  type: "success" | "error" | "warning";
+  message: string;
+};
+
 const initialValues: FormValues = {
   name: "",
   email: "",
@@ -31,6 +37,8 @@ const fieldNames: ContactFieldName[] = [
   "subject",
   "message",
 ];
+
+const REQUEST_TIMEOUT = 15000;
 
 const inputClassName = `
   w-full rounded-xl
@@ -47,6 +55,8 @@ const inputClassName = `
   focus:ring-2 focus:ring-[#7955FF]/20
   aria-invalid:border-[#F87171]
   aria-invalid:focus:ring-[#F87171]/20
+  disabled:cursor-not-allowed
+  disabled:opacity-60
   motion-reduce:transition-none
 `;
 
@@ -92,9 +102,14 @@ export default function ContactForm() {
     useState<FormErrors>({});
 
   const [submissionNotice, setSubmissionNotice] =
-    useState("");
+    useState<SubmissionNotice | null>(null);
+
+  const [isSubmitting, setIsSubmitting] =
+    useState(false);
 
   const formRef = useRef<HTMLFormElement>(null);
+
+  const submissionLock = useRef(false);
 
   const deliveryEnabled: boolean =
     form.delivery.enabled;
@@ -103,12 +118,16 @@ export default function ContactForm() {
     field: ContactFieldName,
     value: string,
   ) {
+    if (submissionLock.current) {
+      return;
+    }
+
     setValues((previous) => ({
       ...previous,
       [field]: value,
     }));
 
-    setSubmissionNotice("");
+    setSubmissionNotice(null);
 
     if (errors[field]) {
       setErrors((previous) => ({
@@ -119,6 +138,10 @@ export default function ContactForm() {
   }
 
   function handleBlur(field: ContactFieldName) {
+    if (submissionLock.current) {
+      return;
+    }
+
     if (!values[field].trim() && !errors[field]) {
       return;
     }
@@ -129,12 +152,16 @@ export default function ContactForm() {
     }));
   }
 
-  function handleSubmit(
+  async function handleSubmit(
     event: FormEvent<HTMLFormElement>,
   ) {
     event.preventDefault();
 
-    setSubmissionNotice("");
+    if (submissionLock.current) {
+      return;
+    }
+
+    setSubmissionNotice(null);
 
     const nextErrors: FormErrors = {};
 
@@ -165,19 +192,98 @@ export default function ContactForm() {
       return;
     }
 
-    // Direct delivery will be implemented
-    // during backend integration.
     if (!deliveryEnabled) {
-      setSubmissionNotice(
-        form.delivery.unavailableMessage,
-      );
+      setSubmissionNotice({
+        type: "warning",
+        message: form.delivery.unavailableMessage,
+      });
 
       return;
     }
 
-    setSubmissionNotice(
-      "Message delivery has not been connected yet.",
-    );
+    submissionLock.current = true;
+    setIsSubmitting(true);
+
+    const controller = new AbortController();
+
+    const timeoutId = window.setTimeout(() => {
+      controller.abort();
+    }, REQUEST_TIMEOUT);
+
+    try {
+      const response = await fetch(
+        form.delivery.endpoint,
+        {
+          method: "POST",
+
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+
+          body: JSON.stringify({
+            name: values.name.trim(),
+            email: values.email.trim(),
+            subject: values.subject.trim(),
+            message: values.message.trim(),
+          }),
+
+          signal: controller.signal,
+        },
+      );
+
+      if (!response.ok) {
+        setSubmissionNotice({
+          type: "error",
+          message:
+            response.status === 429
+              ? "Too many requests. Please try again later or contact me directly by email."
+              : form.delivery.errorMessage,
+        });
+
+        return;
+      }
+
+      const result: unknown = await response.json();
+
+      if (
+        typeof result !== "object" ||
+        result === null ||
+        !("ok" in result) ||
+        result.ok !== true
+      ) {
+        setSubmissionNotice({
+          type: "error",
+          message: form.delivery.errorMessage,
+        });
+
+        return;
+      }
+
+      setValues(initialValues);
+      setErrors({});
+
+      setSubmissionNotice({
+        type: "success",
+        message: form.delivery.successMessage,
+      });
+    } catch (error) {
+      const timedOut =
+        error instanceof Error &&
+        error.name === "AbortError";
+
+      setSubmissionNotice({
+        type: "error",
+        message: timedOut
+          ? "The request timed out. Your message may have been received, but delivery could not be confirmed. Please wait before trying again."
+          : form.delivery.networkErrorMessage,
+      });
+    } finally {
+      window.clearTimeout(timeoutId);
+
+      submissionLock.current = false;
+      setIsSubmitting(false);
+    }
   }
 
   const emailBody = [
@@ -191,6 +297,13 @@ export default function ContactForm() {
     `mailto:${siteConfig.author.email}` +
     `?subject=${encodeURIComponent(values.subject.trim())}` +
     `&body=${encodeURIComponent(emailBody)}`;
+
+  const noticeColor =
+    submissionNotice?.type === "success"
+      ? "#34D399"
+      : submissionNotice?.type === "error"
+        ? "#F87171"
+        : "#FBBF24";
 
   return (
     <section
@@ -326,6 +439,7 @@ export default function ContactForm() {
                       placeholder={configuration.placeholder}
                       maxLength={configuration.maxLength}
                       required={configuration.required}
+                      disabled={isSubmitting}
                       aria-invalid={Boolean(errors[field])}
                       aria-describedby={
                         errors[field]
@@ -383,6 +497,7 @@ export default function ContactForm() {
               placeholder={form.fields.subject.placeholder}
               maxLength={form.fields.subject.maxLength}
               required={form.fields.subject.required}
+              disabled={isSubmitting}
               aria-invalid={Boolean(errors.subject)}
               aria-describedby={
                 errors.subject
@@ -436,6 +551,7 @@ export default function ContactForm() {
               placeholder={form.fields.message.placeholder}
               maxLength={form.fields.message.maxLength}
               required={form.fields.message.required}
+              disabled={isSubmitting}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={
                 errors.message
@@ -484,6 +600,8 @@ export default function ContactForm() {
           {/* Submit action */}
           <button
             type="submit"
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
             className="
               group flex min-h-11 w-full
               items-center justify-center gap-3
@@ -493,81 +611,170 @@ export default function ContactForm() {
               px-5 py-2.5
               text-sm font-semibold text-white
               shadow-[0_8px_24px_rgba(121,85,255,0.18)]
-              transition-[transform,box-shadow]
+              transition-[transform,box-shadow,opacity]
               duration-300
-              hover:shadow-[0_8px_32px_rgba(121,85,255,0.32)]
-              motion-safe:hover:-translate-y-0.5
-              motion-safe:active:scale-[0.99]
+              enabled:hover:shadow-[0_8px_32px_rgba(121,85,255,0.32)]
+              motion-safe:enabled:hover:-translate-y-0.5
+              motion-safe:enabled:active:scale-[0.99]
+              disabled:cursor-not-allowed
+              disabled:opacity-70
               motion-reduce:transition-none
             "
           >
             <span>
-              {deliveryEnabled
-                ? form.submitLabel
-                : "Prepare Message"}
+              {isSubmitting
+                ? form.submittingLabel
+                : deliveryEnabled
+                  ? form.submitLabel
+                  : "Prepare Message"}
             </span>
 
-            <ContactIcon
-              name="send"
-              size={18}
-              className="
-                transition-transform duration-300
-                motion-safe:group-hover:translate-x-0.5
-              "
-            />
+            {isSubmitting ? (
+              <span
+                aria-hidden="true"
+                className="
+                  h-[18px] w-[18px]
+                  shrink-0 rounded-full
+                  border-2 border-white/30
+                  border-t-white
+                  motion-safe:animate-spin
+                "
+              />
+            ) : (
+              <ContactIcon
+                name="send"
+                size={18}
+                className="
+                  transition-transform duration-300
+                  motion-safe:group-hover:translate-x-0.5
+                "
+              />
+            )}
           </button>
+
+          {/* Third-party processing disclosure */}
+          {deliveryEnabled && (
+            <p
+              className="
+                text-center text-xs leading-relaxed
+                text-[var(--color-text-muted)]
+              "
+            >
+              Your message and contact details are processed
+              securely through{" "}
+              <a
+                href="https://formspree.io/legal/privacy-policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="
+                  text-[#A895FF]
+                  underline-offset-2
+                  hover:underline
+                "
+              >
+                Formspree
+              </a>
+              .
+            </p>
+          )}
 
           {/* Submission feedback */}
           <div
             role="status"
             aria-live="polite"
+            aria-atomic="true"
             className={submissionNotice ? "" : "sr-only"}
           >
+            {isSubmitting && !submissionNotice && (
+              <span>{form.submittingLabel}</span>
+            )}
+
             {submissionNotice && (
               <div
                 className="
                   flex flex-col gap-3
-                  rounded-xl
-                  border border-[#FBBF24]/20
-                  bg-[#FBBF24]/[0.05]
-                  p-4
+                  rounded-xl border p-4
                 "
+                style={{
+                  borderColor: `${noticeColor}33`,
+                  backgroundColor: `${noticeColor}0D`,
+                }}
               >
                 <div className="flex items-start gap-3">
-                  <ContactIcon
-                    name="alert-circle"
-                    size={19}
-                    className="mt-0.5 shrink-0 text-[#FBBF24]"
-                  />
+                  {submissionNotice.type === "success" ? (
+                    <svg
+                      aria-hidden="true"
+                      width="19"
+                      height="19"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="
+                        mt-0.5 shrink-0
+                        text-[#34D399]
+                      "
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="m8 12 2.5 2.5L16 9" />
+                    </svg>
+                  ) : (
+                    <span
+                      className="mt-0.5 shrink-0"
+                      style={{ color: noticeColor }}
+                    >
+                      <ContactIcon
+                        name="alert-circle"
+                        size={19}
+                      />
+                    </span>
+                  )}
 
-                  <p
-                    className="
-                      text-sm leading-relaxed
-                      text-[var(--color-text-secondary)]
-                    "
-                  >
-                    {submissionNotice}
-                  </p>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p
+                      className="text-sm font-semibold"
+                      style={{ color: noticeColor }}
+                    >
+                      {submissionNotice.type === "success"
+                        ? "Message Sent Successfully"
+                        : submissionNotice.type === "error"
+                          ? "Unable to Confirm Delivery"
+                          : "Message Delivery Unavailable"}
+                    </p>
+
+                    <p
+                      className="
+                        text-sm leading-relaxed
+                        text-[var(--color-text-secondary)]
+                      "
+                    >
+                      {submissionNotice.message}
+                    </p>
+                  </div>
                 </div>
 
-                <a
-                  href={emailHref}
-                  className="
-                    inline-flex min-h-11
-                    items-center justify-center gap-2
-                    rounded-lg
-                    border border-[#A895FF]/25
-                    bg-[#7955FF]/10
-                    px-4 py-2
-                    text-sm font-medium text-[#A895FF]
-                    transition-colors
-                    hover:bg-[#7955FF]/20
-                  "
-                >
-                  <ContactIcon name="mail" size={17} />
+                {submissionNotice.type !== "success" && (
+                  <a
+                    href={emailHref}
+                    className="
+                      inline-flex min-h-11
+                      items-center justify-center gap-2
+                      rounded-lg
+                      border border-[#A895FF]/25
+                      bg-[#7955FF]/10
+                      px-4 py-2
+                      text-sm font-medium text-[#A895FF]
+                      transition-colors
+                      hover:bg-[#7955FF]/20
+                    "
+                  >
+                    <ContactIcon name="mail" size={17} />
 
-                  Open Email Application
-                </a>
+                    Open Email Application
+                  </a>
+                )}
               </div>
             )}
           </div>
