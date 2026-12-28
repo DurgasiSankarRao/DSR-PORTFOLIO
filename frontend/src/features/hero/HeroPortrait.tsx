@@ -50,6 +50,7 @@ export default function HeroPortrait({
             fill
             sizes="(max-width: 640px) 65vw, (max-width: 1024px) 380px, 400px"
             loading="eager"
+            fetchPriority="high"
             className="object-cover object-[center_30%]"
           />
 

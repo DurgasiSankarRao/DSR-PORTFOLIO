@@ -85,7 +85,7 @@
   animation: dsr-orbit-rotate 90s linear infinite reverse;
 }
 
-/* Animated gradient typography */
+/* Gradient typography */
 
 @keyframes dsr-gradient-shift {
   0%,
@@ -98,9 +98,20 @@
   }
 }
 
+/* Static gradient — mobile-first rendering */
+
 .dsr-gradient-text {
-  background-size: 200% 200%;
-  animation: dsr-gradient-shift 8s ease-in-out infinite;
+  background-size: 100% 100%;
+  background-position: 50% 50%;
+}
+
+/* Animated gradient — desktop experience */
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .dsr-gradient-text {
+    background-size: 200% 200%;
+    animation: dsr-gradient-shift 8s ease-in-out infinite;
+  }
 }
 
 /* Reduced-motion accessibility */
@@ -113,5 +124,10 @@
   .dsr-orbit-reverse,
   .dsr-gradient-text {
     animation: none !important;
+  }
+
+  .dsr-gradient-text {
+    background-size: 100% 100%;
+    background-position: 50% 50%;
   }
 }
