@@ -4,10 +4,10 @@
 
 ### Not just a portfolio. An experience worth remembering.
 
-![Project Status](https://img.shields.io/badge/Status-Completed-22C55E?style=for-the-badge)
-![Deployment](https://img.shields.io/badge/Deployment-Vercel-000000?style=for-the-badge&logo=vercel)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+[![Project Status](https://img.shields.io/badge/Status-Completed-22C55E?style=for-the-badge)](https://dsr-portfolio-seven.vercel.app)
+[![Deployment](https://img.shields.io/badge/Deployment-Vercel-000000?style=for-the-badge&logo=vercel)](https://dsr-portfolio-seven.vercel.app)
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 **An immersive digital portfolio by Durgasi Sankar Rao**
 
