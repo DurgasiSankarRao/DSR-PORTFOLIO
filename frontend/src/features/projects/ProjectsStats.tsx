@@ -75,8 +75,10 @@ export default function ProjectsStats() {
             key={stat.id}
             style={accentStyle}
             className="
-              group relative flex min-w-0
-              flex-row items-center gap-4
+              group relative grid min-w-0
+              grid-cols-[44px_minmax(0,1fr)]
+              grid-rows-[auto_auto]
+              items-center gap-x-4 gap-y-1
               overflow-hidden rounded-2xl
               border border-[var(--color-border)]
               bg-[var(--color-surface)]
@@ -84,86 +86,104 @@ export default function ProjectsStats() {
               transition-colors duration-300
               hover:border-[var(--project-stat-border)]
               motion-reduce:transition-none
-              sm:flex-col sm:gap-3
+              sm:grid-cols-1
+              sm:justify-items-center
               sm:px-5 sm:py-6
             "
           >
-            {/* Subtle ambient lighting */}
-            <div
-              aria-hidden="true"
+            {/* Statistic label */}
+            <dt
               className="
-                pointer-events-none absolute inset-0
-                opacity-0 transition-opacity duration-300
-                group-hover:opacity-100
-                motion-reduce:transition-none
-              "
-              style={{
-                background:
-                  "radial-gradient(ellipse at top, var(--project-stat-glow), transparent 75%)",
-              }}
-            />
-
-            {/* Decorative top accent */}
-            <div
-              aria-hidden="true"
-              className="
-                pointer-events-none absolute
-                inset-x-8 top-0 h-px
-                bg-gradient-to-r
-                from-transparent
-                via-[var(--project-stat-color)]/30
-                to-transparent
-              "
-            />
-
-            {/* Statistic icon */}
-            <div
-              className="
-                relative flex h-11 w-11 shrink-0
-                items-center justify-center
-                rounded-xl
-                border border-[var(--project-stat-border)]
-                bg-[var(--project-stat-surface)]
-                text-[var(--project-stat-color)]
+                relative col-start-2 row-start-2
+                min-w-0 self-start
+                text-xs font-medium
+                leading-relaxed
+                text-[var(--color-text-secondary)]
+                sm:col-start-1 sm:row-start-3
+                sm:text-center sm:text-sm
               "
             >
-              <ProjectIcon
-                name={stat.icon}
-                size={22}
-              />
-            </div>
+              {stat.label}
+            </dt>
 
-            {/* Statistic label and value */}
-            <div
+            {/* Statistic value and decorative elements */}
+            <dd
               className="
-                relative flex min-w-0 flex-col
-                gap-1 sm:items-center
-                sm:text-center
+                col-span-2 row-start-1 row-span-2
+                grid min-w-0
+                grid-cols-subgrid
+                grid-rows-subgrid
+                m-0
+                sm:col-span-1
               "
             >
-              <dt
+              {/* Subtle ambient lighting */}
+              <span
+                aria-hidden="true"
                 className="
-                  order-2 text-xs font-medium
-                  leading-relaxed
-                  text-[var(--color-text-secondary)]
-                  sm:text-sm
+                  pointer-events-none absolute inset-0
+                  opacity-0 transition-opacity duration-300
+                  group-hover:opacity-100
+                  motion-reduce:transition-none
+                "
+                style={{
+                  background:
+                    "radial-gradient(ellipse at top, var(--project-stat-glow), transparent 75%)",
+                }}
+              />
+
+              {/* Decorative top accent */}
+              <span
+                aria-hidden="true"
+                className="
+                  pointer-events-none absolute
+                  inset-x-8 top-0 h-px
+                  bg-gradient-to-r
+                  from-transparent
+                  via-[var(--project-stat-color)]/30
+                  to-transparent
+                "
+              />
+
+              {/* Decorative statistic icon */}
+              <span
+                aria-hidden="true"
+                className="
+                  relative col-start-1 row-start-1
+                  row-span-2
+                  flex h-11 w-11 shrink-0
+                  items-center justify-center
+                  rounded-xl
+                  border border-[var(--project-stat-border)]
+                  bg-[var(--project-stat-surface)]
+                  text-[var(--project-stat-color)]
+                  sm:row-span-1
+                  sm:mb-2 sm:justify-self-center
                 "
               >
-                {stat.label}
-              </dt>
+                <ProjectIcon
+                  name={stat.icon}
+                  size={22}
+                />
+              </span>
 
-              <dd
+              {/* Numeric statistic */}
+              <span
                 className="
-                  order-1 font-mono
+                  relative col-start-2 row-start-1
+                  self-end
+                  font-mono
                   text-3xl font-semibold
                   leading-none tracking-tight
                   text-[var(--project-stat-color)]
-                  tabular-nums sm:text-4xl
+                  tabular-nums
+                  sm:col-start-1 sm:row-start-2
+                  sm:text-center sm:text-4xl
                 "
               >
                 {String(stat.value).padStart(2, "0")}
-              </dd>
-            </div>
+              </span>
+            </dd>
           </div>
         );
       })}

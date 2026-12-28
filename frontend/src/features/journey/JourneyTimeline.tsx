@@ -102,14 +102,14 @@ export default function JourneyTimeline({
               return;
             }
 
+            // Preserve text contrast throughout
+            // the scroll-driven reveal animation.
             const reveal = gsap.fromTo(
               card,
               {
-                opacity: 0.35,
                 y: 24,
               },
               {
-                opacity: 1,
                 y: 0,
 
                 duration:
@@ -131,7 +131,7 @@ export default function JourneyTimeline({
                       .markers,
                 },
 
-                clearProps: "opacity,transform",
+                clearProps: "transform",
               }
             );
 

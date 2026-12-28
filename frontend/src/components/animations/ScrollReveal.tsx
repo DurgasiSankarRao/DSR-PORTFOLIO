@@ -64,15 +64,15 @@ export default function ScrollReveal({
               ? -distance
               : 0;
 
-        gsap.fromTo(
+        // Keep content visible and accessible throughout
+        // the scroll-driven reveal animation.
+        const reveal = gsap.fromTo(
           container,
           {
-            autoAlpha: 0,
             x,
             y,
           },
           {
-            autoAlpha: 1,
             x: 0,
             y: 0,
             delay,
@@ -87,9 +87,27 @@ export default function ScrollReveal({
               markers: scrollAnimationConfig.debug.markers,
             },
 
-            clearProps: "transform,opacity,visibility",
+            clearProps: "transform",
           }
         );
+
+        // Immediately complete the reveal when keyboard
+        // focus enters the animated content.
+        const handleFocus = () => {
+          reveal.progress(1);
+        };
+
+        container.addEventListener(
+          "focusin",
+          handleFocus
+        );
+
+        return () => {
+          container.removeEventListener(
+            "focusin",
+            handleFocus
+          );
+        };
       });
 
       return () => {

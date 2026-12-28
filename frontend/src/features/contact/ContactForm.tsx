@@ -525,78 +525,78 @@ export default function ContactForm() {
             )}
           </div>
 
-            {/* Message field */}
-            <div className="flex flex-col gap-1 lg:flex-1">
-              <label
-                htmlFor="contact-message"
+          {/* Message field */}
+          <div className="flex flex-col gap-1 lg:flex-1">
+            <label
+              htmlFor="contact-message"
+              className="
+                text-sm font-medium
+                text-[var(--color-text-primary)]
+              "
+            >
+              {form.fields.message.label}
+
+              <span
+                aria-hidden="true"
+                className="ml-1 text-[#A895FF]"
+              >
+                *
+              </span>
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={2}
+              value={values.message}
+              placeholder={form.fields.message.placeholder}
+              maxLength={form.fields.message.maxLength}
+              required={form.fields.message.required}
+              disabled={isSubmitting}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={
+                errors.message
+                  ? "contact-message-error contact-message-count"
+                  : "contact-message-count"
+              }
+              onChange={(event) =>
+                handleChange(
+                  "message",
+                  event.target.value,
+                )
+              }
+              onBlur={() => handleBlur("message")}
+              className={`
+                ${inputClassName}
+                min-h-16 resize-y lg:flex-1
+              `}
+            />
+
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                {errors.message && (
+                  <p
+                    id="contact-message-error"
+                    className="text-xs text-[#F87171]"
+                  >
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              <span
+                id="contact-message-count"
                 className="
-                  text-sm font-medium
-                  text-[var(--color-text-primary)]
+                  shrink-0 font-mono text-xs
+                  text-[var(--color-text-muted)]
                 "
               >
-                {form.fields.message.label}
-
-                <span
-                  aria-hidden="true"
-                  className="ml-1 text-[#A895FF]"
-                >
-                  *
-                </span>
-              </label>
-
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={2}
-                value={values.message}
-                placeholder={form.fields.message.placeholder}
-                maxLength={form.fields.message.maxLength}
-                required={form.fields.message.required}
-                disabled={isSubmitting}
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={
-                  errors.message
-                    ? "contact-message-error contact-message-count"
-                    : "contact-message-count"
-                }
-                onChange={(event) =>
-                  handleChange(
-                    "message",
-                    event.target.value,
-                  )
-                }
-                onBlur={() => handleBlur("message")}
-                className={`
-                  ${inputClassName}
-                  min-h-16 resize-y lg:flex-1
-                `}
-              />
-
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  {errors.message && (
-                    <p
-                      id="contact-message-error"
-                      className="text-xs text-[#F87171]"
-                    >
-                      {errors.message}
-                    </p>
-                  )}
-                </div>
-
-                <span
-                  id="contact-message-count"
-                  className="
-                    shrink-0 font-mono text-xs
-                    text-[var(--color-text-muted)]
-                  "
-                >
-                  {values.message.length}
-                  {" / "}
-                  {form.fields.message.maxLength}
-                      </span>
-                        </div>
-                        </div>
+                {values.message.length}
+                {" / "}
+                {form.fields.message.maxLength}
+              </span>
+            </div>
+          </div>
 
           {/* Submit action */}
           <button
@@ -669,8 +669,8 @@ export default function ContactForm() {
                 rel="noopener noreferrer"
                 className="
                   text-[#A895FF]
+                  underline
                   underline-offset-2
-                  hover:underline
                 "
               >
                 Formspree
