@@ -79,6 +79,8 @@ const entranceInitializationScript = `
 `;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+
   title: {
     default: siteConfig.metadata.title,
     template: `%s | ${siteConfig.author.name}`,
@@ -87,6 +89,10 @@ export const metadata: Metadata = {
   description: siteConfig.metadata.description,
   applicationName: siteConfig.name,
   keywords: [...siteConfig.metadata.keywords],
+
+  alternates: {
+    canonical: "/",
+  },
 
   authors: [
     {
@@ -113,6 +119,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     type: "website",
+    url: siteConfig.url,
     locale: siteConfig.metadata.locale,
     siteName: siteConfig.name,
     title: siteConfig.metadata.title,

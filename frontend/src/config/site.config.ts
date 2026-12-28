@@ -5,6 +5,8 @@ export const siteConfig = {
 
   tagline: "Beyond the Ordinary",
 
+  url: "https://dsr-portfolio-seven.vercel.app",
+
   description:
     "An immersive digital portfolio of Durgasi Sankar Rao, combining software engineering, creative technology, and interactive digital experiences.",
 

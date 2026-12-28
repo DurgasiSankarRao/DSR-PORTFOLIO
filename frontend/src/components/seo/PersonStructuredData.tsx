@@ -10,6 +10,10 @@ export default function PersonStructuredData() {
     jobTitle: siteConfig.author.role,
     description: siteConfig.metadata.description,
 
+    url: siteConfig.url,
+
+    image: `${siteConfig.url}/images/profile/hero-profile-01.png`,
+
     sameAs: [
       siteConfig.social.github,
       siteConfig.social.linkedin,
